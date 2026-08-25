@@ -1,1 +1,6546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>AI CCTV Sekolah</title>
+
+<style>
+/* =====================================================
+   CSS 1 — DASAR
+   ===================================================== */
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at top,#12335a 0%,#061426 42%,#020914 100%);
+  color:#f4f8ff;
+}
+
+button,
+input,
+select{
+  font-family:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.page{
+  min-height:100vh;
+  width:100%;
+}
+
+.container{
+  width:min(1150px,94%);
+  margin:auto;
+}
+
+</style>
+<style>
+/* =====================================================
+   CSS 2 — HEADER & KARTU
+   ===================================================== */
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+
+  background:rgba(3,12,25,.94);
+  backdrop-filter:blur(14px);
+
+  border-bottom:1px solid rgba(0,200,255,.18);
+}
+
+.topbar-inner{
+  min-height:76px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:15px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.logo{
+  width:52px;
+  height:52px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:16px;
+
+  background:linear-gradient(
+    135deg,
+    #19c8ff,
+    #1769ff
+  );
+
+  color:#001326;
+  font-weight:900;
+  font-size:20px;
+
+  box-shadow:
+    0 0 25px rgba(0,200,255,.35);
+}
+
+.brand-title{
+  font-size:22px;
+  font-weight:900;
+}
+
+.status{
+  padding:10px 15px;
+  border-radius:999px;
+
+  background:rgba(28,239,164,.08);
+  border:1px solid rgba(28,239,164,.35);
+
+  color:#35f2b2;
+  font-size:13px;
+  font-weight:800;
+}
+
+.status.offline{
+  color:#ff7c91;
+  border-color:rgba(255,80,110,.35);
+  background:rgba(255,80,110,.08);
+}
+
+.card{
+  background:
+    linear-gradient(
+      145deg,
+      rgba(19,48,80,.88),
+      rgba(7,22,39,.94)
+    );
+
+  border:1px solid rgba(93,177,255,.20);
+
+  border-radius:24px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.25);
+
+  padding:24px;
+}
+
+.hero{
+  text-align:center;
+  padding:70px 20px 45px;
+}
+
+.badge{
+  display:inline-block;
+
+  padding:9px 16px;
+
+  border-radius:999px;
+
+  color:#22c8ff;
+
+  border:1px solid rgba(34,200,255,.25);
+  background:rgba(34,200,255,.07);
+
+  font-size:13px;
+  font-weight:800;
+}
+
+.hero h1{
+  margin-top:20px;
+
+  font-size:clamp(42px,8vw,76px);
+  line-height:1;
+
+  font-weight:900;
+}
+
+.hero h1 span{
+  color:#12cfff;
+}
+
+.hero p{
+  max-width:760px;
+  margin:28px auto;
+
+  color:#9eb3ca;
+
+  font-size:18px;
+  line-height:1.7;
+}
+
+.actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.btn{
+  border:0;
+
+  padding:15px 23px;
+
+  border-radius:15px;
+
+  font-size:15px;
+  font-weight:900;
+
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.btn-primary{
+  background:linear-gradient(
+    135deg,
+    #15bfff,
+    #1677ff
+  );
+
+  color:white;
+
+  box-shadow:
+    0 10px 30px rgba(0,170,255,.25);
+}
+
+.btn-success{
+  background:linear-gradient(
+    135deg,
+    #24efaa,
+    #16c97b
+  );
+
+  color:#002b1c;
+}
+
+.btn-danger{
+  background:linear-gradient(
+    135deg,
+    #ff607b,
+    #ff3157
+  );
+
+  color:white;
+}
+
+.btn-dark{
+  background:#10263d;
+  color:#dcecff;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+</style>
+<style>
+/* =====================================================
+   CSS 3 — FORM & STATISTIK
+   ===================================================== */
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-group label{
+  display:block;
+
+  margin-bottom:8px;
+
+  color:#b9cce0;
+
+  font-size:14px;
+  font-weight:800;
+}
+
+.input,
+.select{
+  width:100%;
+
+  padding:15px 16px;
+
+  border-radius:14px;
+
+  border:1px solid rgba(91,173,255,.25);
+
+  background:#07192c;
+
+  color:white;
+
+  outline:none;
+
+  font-size:15px;
+}
+
+.input:focus,
+.select:focus{
+  border-color:#13cfff;
+
+  box-shadow:
+    0 0 0 3px rgba(19,207,255,.10);
+}
+
+.stats{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:16px;
+
+  margin:25px 0;
+}
+
+.stat{
+  text-align:center;
+
+  padding:24px 15px;
+
+  border-radius:20px;
+
+  background:#091d32;
+
+  border:1px solid rgba(92,180,255,.18);
+}
+
+.stat-number{
+  color:#14d0ff;
+
+  font-size:34px;
+
+  font-weight:900;
+}
+
+.stat-label{
+  margin-top:7px;
+
+  color:#91a7be;
+
+  font-size:14px;
+}
+
+.section-title{
+  margin-bottom:18px;
+
+  font-size:25px;
+  font-weight:900;
+}
+
+.section-subtitle{
+  color:#91a7be;
+
+  line-height:1.6;
+
+  margin-bottom:22px;
+}
+
+.grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:18px;
+}
+
+.camera-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:18px;
+}
+
+</style>
+<style>
+/* =====================================================
+   CSS 4 — CAMERA CARD
+   ===================================================== */
+
+.camera-card{
+  overflow:hidden;
+
+  border-radius:22px;
+
+  background:#061526;
+
+  border:1px solid rgba(92,180,255,.20);
+}
+
+.camera-head{
+  padding:17px;
+
+  display:flex;
+
+  justify-content:space-between;
+  align-items:center;
+
+  gap:10px;
+}
+
+.camera-name{
+  font-weight:900;
+}
+
+.camera-meta{
+  margin-top:5px;
+
+  color:#849bb2;
+
+  font-size:12px;
+}
+
+.camera-status{
+  padding:7px 10px;
+
+  border-radius:999px;
+
+  font-size:11px;
+
+  font-weight:900;
+}
+
+.camera-status.online{
+  color:#31f2af;
+
+  background:rgba(31,242,175,.08);
+
+  border:1px solid rgba(31,242,175,.25);
+}
+
+.camera-status.offline{
+  color:#ff7589;
+
+  background:rgba(255,70,100,.08);
+
+  border:1px solid rgba(255,70,100,.25);
+}
+
+.video-wrap{
+  position:relative;
+
+  width:100%;
+
+  aspect-ratio:16/9;
+
+  background:#01060c;
+
+  overflow:hidden;
+}
+
+.video{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  display:block;
+}
+
+.video-placeholder{
+  position:absolute;
+
+  inset:0;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  color:#60758c;
+
+  gap:8px;
+
+  background:
+    radial-gradient(
+      circle,
+      #102a45,
+      #020810
+    );
+}
+
+.video-placeholder strong{
+  color:#a7bad0;
+}
+
+.detection{
+  padding:14px 16px;
+
+  background:#081a2c;
+
+  border-top:1px solid rgba(255,255,255,.06);
+}
+
+.detection-row{
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+.activity{
+  color:#19d0ff;
+
+  font-weight:900;
+}
+
+.meter{
+  height:7px;
+
+  margin-top:10px;
+
+  overflow:hidden;
+
+  border-radius:99px;
+
+  background:#132d45;
+}
+
+.meter-fill{
+  width:0%;
+
+  height:100%;
+
+  background:linear-gradient(
+    90deg,
+    #17cfff,
+    #2df0a9,
+    #ffcf4a,
+    #ff5575
+  );
+
+  transition:.2s;
+}
+
+.note{
+  margin-top:10px;
+
+  color:#849bb2;
+
+  font-size:12px;
+}
+
+</style>
+<style>
+/* =====================================================
+   CSS 5 — RESPONSIVE
+   ===================================================== */
+
+@media(max-width:800px){
+
+  .topbar-inner{
+    min-height:65px;
+  }
+
+  .brand-title{
+    font-size:17px;
+  }
+
+  .logo{
+    width:44px;
+    height:44px;
+    font-size:17px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .grid,
+  .camera-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    padding-top:45px;
+  }
+
+  .hero h1{
+    font-size:48px;
+  }
+
+  .hero p{
+    font-size:16px;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+}
+
+@media(max-width:450px){
+
+  .status{
+    display:none;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .actions .btn{
+    width:100%;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SISTEM UTAMA
+     ===================================================== -->
+
+<div id="app">
+
+  <!-- ===================================================
+       HALAMAN BERANDA
+       =================================================== -->
+
+  <section id="homePage" class="page">
+
+    <header class="topbar">
+
+      <div class="container topbar-inner">
+
+        <div class="brand">
+
+          <div class="logo">
+            AI
+          </div>
+
+          <div class="brand-title">
+            AI CCTV SEKOLAH
+          </div>
+
+        </div>
+
+        <div id="systemStatus" class="status">
+          ● SYSTEM ONLINE
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <main class="container">
+
+      <div class="hero">
+
+        <span class="badge">
+          ● AI SCHOOL SECURITY
+        </span>
+
+        <h1>
+          Smart CCTV
+          <br>
+          <span>AI Sekolah</span>
+        </h1>
+
+        <p>
+          Prototype sistem pemantauan kelas berbasis kamera
+          realtime, koneksi multi-kamera, analisis gerakan,
+          dan dashboard guru.
+        </p>
+
+        <div class="actions">
+
+          <button
+            class="btn btn-primary"
+            onclick="showPage('loginPage')">
+            👨‍🏫 Akses Guru
+          </button>
+
+          <button
+            class="btn btn-success"
+            onclick="showPage('cameraPage')">
+            📹 Prototype Kamera
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="stats">
+
+        <div class="stat">
+
+          <div
+            id="homeCameraCount"
+            class="stat-number">
+            0/4
+          </div>
+
+          <div class="stat-label">
+            Kamera Aktif
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="stat-number">
+            AI
+          </div>
+
+          <div class="stat-label">
+            Deteksi Gerakan
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="stat-number">
+            LIVE
+          </div>
+
+          <div class="stat-label">
+            WebRTC
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </section>
+
+
+  <!-- ===================================================
+       LOGIN GURU
+       =================================================== -->
+
+  <section
+    id="loginPage"
+    class="page hidden">
+
+    <header class="topbar">
+
+      <div class="container topbar-inner">
+
+        <div class="brand">
+
+          <div class="logo">
+            AI
+          </div>
+
+          <div class="brand-title">
+            LOGIN GURU
+          </div>
+
+        </div>
+
+        <button
+          class="btn btn-dark"
+          onclick="showPage('homePage')">
+          ← Kembali
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <main
+      class="container"
+      style="padding:40px 0;max-width:600px;">
+
+      <div class="card">
+
+        <h2 class="section-title">
+          Login Guru
+        </h2>
+
+        <p class="section-subtitle">
+          Masuk ke dashboard pemantauan kelas.
+        </p>
+
+
+        <div class="form-group">
+
+          <label>
+            Nama Guru
+          </label>
+
+          <input
+            id="teacherName"
+            class="input"
+            type="text"
+            placeholder="Masukkan nama guru"
+            autocomplete="off">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Password
+          </label>
+
+          <input
+            id="teacherPassword"
+            class="input"
+            type="password"
+            placeholder="Masukkan password">
+
+        </div>
+
+
+        <button
+          class="btn btn-primary"
+          style="width:100%;"
+          onclick="loginTeacher()">
+
+          🔐 MASUK DASHBOARD
+
+        </button>
+
+
+        <div
+          id="loginError"
+          class="hidden"
+          style="
+            margin-top:15px;
+            padding:13px;
+            border-radius:12px;
+            color:#ff8b9b;
+            background:rgba(255,60,90,.10);
+            border:1px solid rgba(255,60,90,.25);
+          ">
+
+          Nama guru atau password salah.
+
+        </div>
+
+
+        <div
+          style="
+            margin-top:20px;
+            padding:15px;
+            border-radius:14px;
+            background:#07182b;
+            color:#8ea5bc;
+            font-size:13px;
+            line-height:1.7;
+          ">
+
+          <strong style="color:#16d0ff;">
+            AKUN PROTOTYPE
+          </strong>
+
+          <br><br>
+
+          Guru:
+          <strong style="color:white;">
+            Pak Andi
+          </strong>
+
+          <br>
+
+          Password:
+          <strong style="color:white;">
+            guru123
+          </strong>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </section>
+
+
+  <!-- ===================================================
+       DASHBOARD GURU
+       =================================================== -->
+
+  <section
+    id="dashboardPage"
+    class="page hidden">
+
+    <header class="topbar">
+
+      <div class="container topbar-inner">
+
+        <div class="brand">
+
+          <div class="logo">
+            AI
+          </div>
+
+          <div>
+
+            <div class="brand-title">
+              Dashboard CCTV
+            </div>
+
+            <div
+              id="teacherDisplay"
+              style="
+                color:#8fa8c1;
+                font-size:12px;
+                margin-top:3px;
+              ">
+              Guru
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <button
+          class="btn btn-danger"
+          onclick="logoutTeacher()">
+
+          Keluar
+
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <main class="container" style="padding:30px 0 60px;">
+
+      <div class="card">
+
+        <h2 class="section-title">
+          Monitoring Kelas
+        </h2>
+
+        <p class="section-subtitle">
+          Pilih kelas untuk melihat kamera yang terhubung.
+        </p>
+
+
+        <div class="form-group">
+
+          <label>
+            Kelas
+          </label>
+
+          <select
+            id="dashboardClass"
+            class="select"
+            onchange="changeDashboardClass()">
+
+            <option value="XII MIPA A">
+              XII MIPA A
+            </option>
+
+            <option value="XII MIPA B">
+              XII MIPA B
+            </option>
+
+            <option value="XII MIPA C">
+              XII MIPA C
+            </option>
+
+            <option value="XII MIPA D">
+              XII MIPA D
+            </option>
+
+            <option value="XI MIPA A">
+              XI MIPA A
+            </option>
+
+            <option value="XI MIPA B">
+              XI MIPA B
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="stats">
+
+          <div class="stat">
+
+            <div
+              id="dashOnline"
+              class="stat-number">
+              0/4
+            </div>
+
+            <div class="stat-label">
+              Kamera Online
+            </div>
+
+          </div>
+
+
+          <div class="stat">
+
+            <div
+              id="dashMotion"
+              class="stat-number">
+              0
+            </div>
+
+            <div class="stat-label">
+              Gerakan Terdeteksi
+            </div>
+
+          </div>
+
+
+          <div class="stat">
+
+            <div
+              id="dashClass"
+              class="stat-number"
+              style="font-size:20px;">
+              XII MIPA A
+            </div>
+
+            <div class="stat-label">
+              Kelas Aktif
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div
+          id="dashboardCameras"
+          class="camera-grid">
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </section>
+
+
+  <!-- ===================================================
+       HALAMAN KAMERA
+       =================================================== -->
+
+  <section
+    id="cameraPage"
+    class="page hidden">
+
+    <header class="topbar">
+
+      <div class="container topbar-inner">
+
+        <div class="brand">
+
+          <div class="logo">
+            CAM
+          </div>
+
+          <div class="brand-title">
+            PROTOTYPE KAMERA
+          </div>
+
+        </div>
+
+        <button
+          class="btn btn-dark"
+          onclick="stopCameraPage()">
+
+          ← Kembali
+
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <main class="container" style="padding:30px 0 60px;">
+
+      <div class="card">
+
+        <h2 class="section-title">
+          Hubungkan Kamera HP
+        </h2>
+
+        <p class="section-subtitle">
+          Pilih kelas dan slot kamera sebelum mengaktifkan
+          kamera HP.
+        </p>
+
+
+        <div class="grid">
+
+          <div>
+
+            <div class="form-group">
+
+              <label>
+                Kelas
+              </label>
+
+              <select
+                id="cameraClass"
+                class="select">
+
+                <option value="XII MIPA A">
+                  XII MIPA A
+                </option>
+
+                <option value="XII MIPA B">
+                  XII MIPA B
+                </option>
+
+                <option value="XII MIPA C">
+                  XII MIPA C
+                </option>
+
+                <option value="XII MIPA D">
+                  XII MIPA D
+                </option>
+
+                <option value="XI MIPA A">
+                  XI MIPA A
+                </option>
+
+                <option value="XI MIPA B">
+                  XI MIPA B
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>
+                Slot Kamera
+              </label>
+
+              <select
+                id="cameraSlot"
+                class="select">
+
+                <option value="1">
+                  Kamera 01
+                </option>
+
+                <option value="2">
+                  Kamera 02
+                </option>
+
+                <option value="3">
+                  Kamera 03
+                </option>
+
+                <option value="4">
+                  Kamera 04
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>
+                Nama Kamera
+              </label>
+
+              <input
+                id="cameraName"
+                class="input"
+                value="Kamera HP"
+                placeholder="Nama kamera">
+
+            </div>
+
+
+            <button
+              id="startCameraBtn"
+              class="btn btn-success"
+              style="width:100%;"
+              onclick="startCamera()">
+
+              📹 AKTIFKAN KAMERA
+
+            </button>
+
+
+            <button
+              id="stopCameraBtn"
+              class="btn btn-danger hidden"
+              style="width:100%;margin-top:10px;"
+              onclick="stopCamera()">
+
+              ⛔ MATIKAN KAMERA
+
+            </button>
+
+
+            <div
+              id="cameraMessage"
+              style="
+                margin-top:15px;
+                padding:14px;
+                border-radius:14px;
+                background:#07182b;
+                color:#8ea5bc;
+                line-height:1.6;
+              ">
+
+              Kamera belum aktif.
+
+            </div>
+
+          </div>
+
+
+          <div class="camera-card">
+
+            <div class="camera-head">
+
+              <div>
+
+                <div
+                  id="localCameraName"
+                  class="camera-name">
+                  Kamera HP
+                </div>
+
+                <div class="camera-meta">
+                  Preview kamera perangkat
+                </div>
+
+              </div>
+
+              <div
+                id="localCameraStatus"
+                class="camera-status offline">
+
+                OFFLINE
+
+              </div>
+
+            </div>
+
+
+            <div class="video-wrap">
+
+              <video
+                id="localVideo"
+                class="video"
+                autoplay
+                muted
+                playsinline>
+              </video>
+
+              <div
+                id="localPlaceholder"
+                class="video-placeholder">
+
+                <strong>
+                  📹 Kamera belum aktif
+                </strong>
+
+                <span>
+                  Tekan tombol aktifkan kamera
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </section>
+
+</div>
+<style>
+/* =========================================================
+   BAGIAN 7A
+   SISTEM KONEKSI KAMERA
+   ========================================================= */
+
+.camera-system {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.camera-connection-box {
+  background: linear-gradient(145deg, #081b31, #0d2945);
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.camera-connection-title {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.camera-connection-subtitle {
+  color: #8fa8c2;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.camera-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.camera-slot {
+  min-height: 230px;
+  background: #061321;
+  border: 1px solid rgba(0, 200, 255, 0.22);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+}
+
+.camera-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: rgba(10, 30, 50, 0.95);
+}
+
+.camera-slot-name {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.camera-status {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.camera-status.offline {
+  background: rgba(255, 60, 80, 0.15);
+  color: #ff6675;
+}
+
+.camera-status.online {
+  background: rgba(0, 255, 170, 0.15);
+  color: #25f0aa;
+}
+
+.camera-video {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: #02070d;
+  display: block;
+}
+
+.camera-empty {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #62788f;
+  gap: 8px;
+}
+
+.camera-empty-icon {
+  font-size: 35px;
+}
+
+.camera-empty-text {
+  font-size: 13px;
+}
+
+@media(max-width:700px) {
+  .camera-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<script>
+
+/* =========================================================
+   BAGIAN 7B
+   DATA KAMERA
+   ========================================================= */
+
+const CCTV_CONFIG = {
+  maxCamera: 4,
+
+  cameras: [
+    {
+      id: "camera-01",
+      number: "01",
+      name: "Kamera 01",
+      peerId: null,
+      className: null,
+      online: false
+    },
+    {
+      id: "camera-02",
+      number: "02",
+      name: "Kamera 02",
+      peerId: null,
+      className: null,
+      online: false
+    },
+    {
+      id: "camera-03",
+      number: "03",
+      name: "Kamera 03",
+      peerId: null,
+      className: null,
+      online: false
+    },
+    {
+      id: "camera-04",
+      number: "04",
+      name: "Kamera 04",
+      peerId: null,
+      className: null,
+      online: false
+    }
+  ],
+
+  selectedClass: "XII MIPA C",
+  teacherConnected: false
+};
+
+
+/* =========================================================
+   MEMBUAT TAMPILAN 4 KAMERA
+   ========================================================= */
+
+function createCameraDashboard() {
+
+  const container =
+    document.getElementById("cameraGrid");
+
+  if (!container) {
+    console.log("cameraGrid belum ditemukan.");
+    return;
+  }
+
+  container.innerHTML = "";
+
+  CCTV_CONFIG.cameras.forEach(camera => {
+
+    const slot = document.createElement("div");
+
+    slot.className = "camera-slot";
+
+    slot.id = camera.id;
+
+    slot.innerHTML = `
+      <div class="camera-slot-header">
+
+        <span class="camera-slot-name">
+          📹 ${camera.name}
+        </span>
+
+        <span
+          class="camera-status offline"
+          id="${camera.id}-status">
+          OFFLINE
+        </span>
+
+      </div>
+
+      <video
+        class="camera-video"
+        id="${camera.id}-video"
+        autoplay
+        playsinline>
+      </video>
+
+      <div
+        class="camera-empty"
+        id="${camera.id}-empty">
+
+        <div class="camera-empty-icon">
+          📷
+        </div>
+
+        <div class="camera-empty-text">
+          Menunggu kamera...
+        </div>
+
+      </div>
+    `;
+
+    container.appendChild(slot);
+
+  });
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 7C
+   STATUS KAMERA
+   ========================================================= */
+
+function setCameraOnline(cameraNumber, stream, className) {
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item => item.number === cameraNumber
+    );
+
+  if (!camera) return;
+
+  camera.online = true;
+  camera.className = className || "Tidak diketahui";
+
+  const video =
+    document.getElementById(
+      `${camera.id}-video`
+    );
+
+  const empty =
+    document.getElementById(
+      `${camera.id}-empty`
+    );
+
+  const status =
+    document.getElementById(
+      `${camera.id}-status`
+    );
+
+  if (video) {
+
+    video.srcObject = stream;
+
+    video.style.display = "block";
+
+  }
+
+  if (empty) {
+
+    empty.style.display = "none";
+
+  }
+
+  if (status) {
+
+    status.textContent = "ONLINE";
+
+    status.classList.remove("offline");
+
+    status.classList.add("online");
+
+  }
+
+  console.log(
+    `Kamera ${cameraNumber} terhubung.`
+  );
+
+}
+
+
+/* =========================================================
+   MEMATIKAN KAMERA
+   ========================================================= */
+
+function setCameraOffline(cameraNumber) {
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item => item.number === cameraNumber
+    );
+
+  if (!camera) return;
+
+  camera.online = false;
+
+  const video =
+    document.getElementById(
+      `${camera.id}-video`
+    );
+
+  const empty =
+    document.getElementById(
+      `${camera.id}-empty`
+    );
+
+  const status =
+    document.getElementById(
+      `${camera.id}-status`
+    );
+
+  if (video) {
+
+    video.srcObject = null;
+
+    video.style.display = "none";
+
+  }
+
+  if (empty) {
+
+    empty.style.display = "flex";
+
+  }
+
+  if (status) {
+
+    status.textContent = "OFFLINE";
+
+    status.classList.remove("online");
+
+    status.classList.add("offline");
+
+  }
+
+}
+
+
+/* =========================================================
+   HITUNG KAMERA AKTIF
+   ========================================================= */
+
+function getActiveCameraCount() {
+
+  return CCTV_CONFIG.cameras
+    .filter(camera => camera.online)
+    .length;
+
+}
+
+
+/* =========================================================
+   UPDATE JUMLAH KAMERA
+   ========================================================= */
+
+function updateCameraCounter() {
+
+  const counter =
+    document.getElementById(
+      "cameraCounter"
+    );
+
+  if (!counter) return;
+
+  counter.textContent =
+    `${getActiveCameraCount()}/4`;
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 7D
+   WEBRTC MULTI CAMERA
+   ========================================================= */
+
+/*
+  PeerJS digunakan sebagai penghubung WebRTC.
+
+  Video tetap dikirim langsung melalui WebRTC.
+  Server hanya membantu menemukan perangkat.
+*/
+
+const PEERJS_URL =
+  "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+
+
+function loadPeerJS() {
+
+  return new Promise((resolve, reject) => {
+
+    if (window.Peer) {
+
+      resolve();
+
+      return;
+
+    }
+
+    const script =
+      document.createElement("script");
+
+    script.src = PEERJS_URL;
+
+    script.onload = () => resolve();
+
+    script.onerror = () =>
+      reject(
+        new Error(
+          "PeerJS gagal dimuat."
+        )
+      );
+
+    document.head.appendChild(script);
+
+  });
+
+}
+
+
+/* =========================================================
+   PEER KAMERA
+   ========================================================= */
+
+let cameraPeer = null;
+
+let cameraStream = null;
+
+let cameraNumber = null;
+
+
+async function startCameraConnection(
+  number,
+  dashboardCode,
+  className
+) {
+
+  try {
+
+    await loadPeerJS();
+
+    cameraNumber = number;
+
+    cameraStream =
+      await navigator.mediaDevices.getUserMedia({
+
+        video: {
+          facingMode: "environment",
+          width: {
+            ideal: 1280
+          },
+          height: {
+            ideal: 720
+          }
+        },
+
+        audio: false
+
+      });
+
+
+    /*
+      ID perangkat dibuat unik.
+    */
+
+    const randomId =
+      Math.random()
+        .toString(36)
+        .substring(2, 8)
+        .toUpperCase();
+
+
+    const peerId =
+      `CCTV-${dashboardCode}-${number}-${randomId}`;
+
+
+    cameraPeer =
+      new Peer(peerId);
+
+
+    cameraPeer.on(
+      "open",
+      id => {
+
+        console.log(
+          "Kamera terdaftar:",
+          id
+        );
+
+
+        /*
+          Simpan identitas kamera
+          pada perangkat kamera.
+        */
+
+        localStorage.setItem(
+          "cctv_peer_id",
+          id
+        );
+
+        localStorage.setItem(
+          "cctv_camera_number",
+          number
+        );
+
+        localStorage.setItem(
+          "cctv_class",
+          className
+        );
+
+
+        alert(
+          `Kamera ${number} berhasil aktif.`
+        );
+
+      }
+    );
+
+
+    /*
+      Guru yang melakukan call
+      akan mendapatkan stream.
+    */
+
+    cameraPeer.on(
+      "call",
+      call => {
+
+        call.answer(
+          cameraStream
+        );
+
+        console.log(
+          `Kamera ${number} menerima koneksi guru.`
+        );
+
+      }
+    );
+
+
+    cameraPeer.on(
+      "error",
+      error => {
+
+        console.error(
+          "Peer error:",
+          error
+        );
+
+        alert(
+          "Koneksi kamera gagal."
+        );
+
+      }
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      "Camera error:",
+      error
+    );
+
+    alert(
+      "Kamera tidak dapat diakses. Pastikan izin kamera diberikan."
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   GURU MENGHUBUNGKAN KAMERA
+   ========================================================= */
+
+async function connectCameraToDashboard(
+  peerId,
+  cameraNumber
+) {
+
+  try {
+
+    await loadPeerJS();
+
+    if (!cameraPeer) {
+
+      cameraPeer =
+        new Peer();
+
+    }
+
+
+    cameraPeer.on(
+      "open",
+      () => {
+
+        callCamera(
+          peerId,
+          cameraNumber
+        );
+
+      }
+    );
+
+
+    /*
+      Jika peer guru sudah terbuka,
+      langsung lakukan koneksi.
+    */
+
+    if (
+      cameraPeer.open
+    ) {
+
+      callCamera(
+        peerId,
+        cameraNumber
+      );
+
+    }
+
+  } catch (error) {
+
+    console.error(error);
+
+  }
+
+}
+
+
+function callCamera(
+  peerId,
+  cameraNumber
+) {
+
+  if (!cameraPeer) return;
+
+  const call =
+    cameraPeer.call(
+      peerId,
+      new MediaStream()
+    );
+
+
+  call.on(
+    "stream",
+    remoteStream => {
+
+      setCameraOnline(
+        cameraNumber,
+        remoteStream,
+        "XII MIPA C"
+      );
+
+      updateCameraCounter();
+
+    }
+  );
+
+
+  call.on(
+    "close",
+    () => {
+
+      setCameraOffline(
+        cameraNumber
+      );
+
+      updateCameraCounter();
+
+    }
+  );
+
+
+  call.on(
+    "error",
+    error => {
+
+      console.error(
+        "Call error:",
+        error
+      );
+
+    }
+  );
+
+}
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 7E
+   PANEL DETEKSI AI
+   ========================================================= */
+
+.ai-detection-panel {
+
+  margin-top: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #08192c,
+      #102f4a
+    );
+
+  border:
+    1px solid
+    rgba(0, 220, 255, 0.25);
+
+  border-radius: 20px;
+
+  padding: 20px;
+
+}
+
+.ai-title {
+
+  color: #ffffff;
+
+  font-size: 20px;
+
+  font-weight: 800;
+
+}
+
+.ai-status {
+
+  margin-top: 6px;
+
+  color: #31e6ad;
+
+  font-size: 13px;
+
+}
+
+.ai-event {
+
+  margin-top: 15px;
+
+  padding: 13px;
+
+  border-radius: 12px;
+
+  background:
+    rgba(0, 0, 0, 0.25);
+
+  border-left:
+    4px solid #00cfff;
+
+  color: #dcecff;
+
+  font-size: 14px;
+
+}
+
+</style>
+
+
+<script>
+
+/* =========================================================
+   DETEKSI GERAKAN REAL DARI VIDEO
+   ========================================================= */
+
+const motionDetector = {};
+
+
+/* =========================================================
+   MULAI DETEKSI
+   ========================================================= */
+
+function startMotionDetection(
+  cameraNumber,
+  videoElement
+) {
+
+  if (!videoElement) return;
+
+
+  const canvas =
+    document.createElement("canvas");
+
+  const ctx =
+    canvas.getContext(
+      "2d",
+      {
+        willReadFrequently: true
+      }
+    );
+
+
+  motionDetector[
+    cameraNumber
+  ] = {
+
+    canvas,
+    ctx,
+
+    previousFrame: null,
+
+    lastDetection: 0,
+
+    running: true
+
+  };
+
+
+  function detect() {
+
+    const detector =
+      motionDetector[
+        cameraNumber
+      ];
+
+
+    if (
+      !detector ||
+      !detector.running
+    ) {
+
+      return;
+
+    }
+
+
+    if (
+      videoElement.readyState <
+      2
+    ) {
+
+      requestAnimationFrame(
+        detect
+      );
+
+      return;
+
+    }
+
+
+    canvas.width = 160;
+
+    canvas.height = 90;
+
+
+    ctx.drawImage(
+      videoElement,
+      0,
+      0,
+      160,
+      90
+    );
+
+
+    const frame =
+      ctx.getImageData(
+        0,
+        0,
+        160,
+        90
+      );
+
+
+    if (
+      detector.previousFrame
+    ) {
+
+      let difference = 0;
+
+
+      for (
+        let i = 0;
+        i < frame.data.length;
+        i += 16
+      ) {
+
+        const current =
+          frame.data[i];
+
+        const previous =
+          detector.previousFrame
+            .data[i];
+
+
+        difference +=
+          Math.abs(
+            current -
+            previous
+          );
+
+      }
+
+
+      const average =
+        difference /
+        (frame.data.length / 16);
+
+
+      /*
+        Nilai ini merupakan
+        sensitivitas perubahan gambar.
+
+        Bukan angka random.
+      */
+
+      if (
+        average > 18
+      ) {
+
+        const now =
+          Date.now();
+
+
+        /*
+          Agar satu gerakan tidak
+          dicatat berkali-kali
+          dalam waktu sangat cepat.
+        */
+
+        if (
+          now -
+          detector.lastDetection
+          >
+          1800
+        ) {
+
+          detector.lastDetection =
+            now;
+
+
+          registerRealMotion(
+            cameraNumber,
+            average
+          );
+
+        }
+
+      }
+
+    }
+
+
+    detector.previousFrame =
+      frame;
+
+
+    requestAnimationFrame(
+      detect
+    );
+
+  }
+
+
+  detect();
+
+}
+
+
+/* =========================================================
+   CATAT GERAKAN NYATA
+   ========================================================= */
+
+function registerRealMotion(
+  cameraNumber,
+  intensity
+) {
+
+  const event = {
+
+    camera:
+      cameraNumber,
+
+    time:
+      new Date()
+        .toLocaleTimeString(
+          "id-ID"
+        ),
+
+    intensity:
+      Math.round(
+        intensity
+      ),
+
+    type:
+      "Gerakan terdeteksi",
+
+    source:
+      "Kamera realtime"
+
+  };
+
+
+  console.log(
+    "AI DETECTION:",
+    event
+  );
+
+
+  addCameraEvent(
+    event
+  );
+
+}
+
+
+/* =========================================================
+   CATAT EVENT KE DASHBOARD
+   ========================================================= */
+
+function addCameraEvent(
+  event
+) {
+
+  const log =
+    document.getElementById(
+      "cameraEventLog"
+    );
+
+
+  if (!log) return;
+
+
+  const item =
+    document.createElement(
+      "div"
+    );
+
+
+  item.className =
+    "ai-event";
+
+
+  item.innerHTML = `
+
+    <strong>
+      📹 Kamera ${event.camera}
+    </strong>
+
+    <br>
+
+    ${event.type}
+
+    <br>
+
+    <small>
+      ${event.time}
+      · Intensitas ${event.intensity}
+    </small>
+
+  `;
+
+
+  log.prepend(
+    item
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 7F
+   HUBUNGKAN VIDEO DENGAN DETEKSI
+   ========================================================= */
+
+function activateCameraAI(
+  cameraNumber
+) {
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item =>
+        item.number === cameraNumber
+    );
+
+
+  if (!camera) return;
+
+
+  const video =
+    document.getElementById(
+      `${camera.id}-video`
+    );
+
+
+  if (!video) return;
+
+
+  video.addEventListener(
+    "playing",
+    () => {
+
+      console.log(
+        `AI Kamera ${cameraNumber} aktif.`
+      );
+
+
+      startMotionDetection(
+        cameraNumber,
+        video
+      );
+
+    },
+    {
+      once: true
+    }
+  );
+
+}
+
+
+/* =========================================================
+   PANTAU SEMUA KAMERA
+   ========================================================= */
+
+function monitorAllCameras() {
+
+  CCTV_CONFIG.cameras
+    .forEach(
+      camera => {
+
+        activateCameraAI(
+          camera.number
+        );
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   JALANKAN SAAT HALAMAN SELESAI
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    createCameraDashboard();
+
+    monitorAllCameras();
+
+    updateCameraCounter();
+
+  }
+);
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 8A
+   PANEL DASHBOARD KAMERA
+   ========================================================= */
+
+.camera-dashboard {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.camera-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.camera-dashboard-title {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.camera-dashboard-subtitle {
+  color: #8ba6bf;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.camera-counter {
+  background: linear-gradient(
+    135deg,
+    #00c6ff,
+    #0072ff
+  );
+
+  color: white;
+
+  padding: 10px 16px;
+
+  border-radius: 12px;
+
+  font-weight: 800;
+
+  box-shadow:
+    0 5px 20px
+    rgba(0, 150, 255, 0.25);
+}
+
+.cameraGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.camera-event-container {
+  margin-top: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #07182b,
+      #0d2942
+    );
+
+  border:
+    1px solid
+    rgba(0, 200, 255, 0.2);
+
+  border-radius: 18px;
+
+  padding: 18px;
+}
+
+.camera-event-title {
+  color: #ffffff;
+
+  font-size: 18px;
+
+  font-weight: 800;
+
+  margin-bottom: 12px;
+}
+
+#cameraEventLog {
+  max-height: 280px;
+
+  overflow-y: auto;
+
+  padding-right: 5px;
+}
+
+@media(max-width:800px) {
+
+  .cameraGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .camera-dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+</style>
+<!-- =====================================================
+     BAGIAN 8B
+     DASHBOARD KAMERA GURU
+     ===================================================== -->
+
+<section
+  class="camera-dashboard"
+  id="teacherCameraDashboard">
+
+  <div class="camera-dashboard-header">
+
+    <div>
+
+      <div class="camera-dashboard-title">
+        🎥 Monitoring CCTV AI
+      </div>
+
+      <div class="camera-dashboard-subtitle">
+        Sistem pemantauan kamera realtime
+        untuk seluruh kelas
+      </div>
+
+    </div>
+
+    <div
+      class="camera-counter"
+      id="cameraCounter">
+
+      0/4 Kamera Aktif
+
+    </div>
+
+  </div>
+
+
+  <!-- TEMPAT 4 KAMERA -->
+
+  <div
+    class="cameraGrid"
+    id="cameraGrid">
+
+  </div>
+
+
+  <!-- LOG DETEKSI -->
+
+  <div class="camera-event-container">
+
+    <div class="camera-event-title">
+      🤖 Deteksi AI Realtime
+    </div>
+
+    <div id="cameraEventLog">
+
+      <div class="ai-event">
+
+        Sistem siap menerima
+        data kamera.
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<script>
+
+/* =========================================================
+   BAGIAN 8C
+   UPDATE COUNTER KAMERA
+   ========================================================= */
+
+function updateCameraCounter() {
+
+  const counter =
+    document.getElementById(
+      "cameraCounter"
+    );
+
+
+  if (!counter) return;
+
+
+  const active =
+    CCTV_CONFIG.cameras
+      .filter(
+        camera =>
+          camera.online === true
+      )
+      .length;
+
+
+  const total =
+    CCTV_CONFIG.maxCamera;
+
+
+  counter.textContent =
+    `${active}/${total} Kamera Aktif`;
+
+
+  /*
+    Warna berubah sesuai jumlah
+    kamera yang terhubung.
+  */
+
+  if (active === 0) {
+
+    counter.style.background =
+      "linear-gradient(135deg,#ff416c,#ff4b2b)";
+
+  }
+
+  else if (active < total) {
+
+    counter.style.background =
+      "linear-gradient(135deg,#ffb347,#ff7b00)";
+
+  }
+
+  else {
+
+    counter.style.background =
+      "linear-gradient(135deg,#00c6ff,#0072ff)";
+
+  }
+
+}
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 8D
+   PEMILIHAN KELAS
+   ========================================================= */
+
+.class-selector {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+
+}
+
+.class-button {
+
+  border: 1px solid
+    rgba(0, 200, 255, 0.25);
+
+  background:
+    rgba(10, 30, 50, 0.9);
+
+  color: #9db5cc;
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-weight: 700;
+
+  transition: 0.2s;
+
+}
+
+.class-button:hover {
+
+  transform: translateY(-2px);
+
+  border-color:
+    #00cfff;
+
+  color: #ffffff;
+
+}
+
+.class-button.active {
+
+  background:
+    linear-gradient(
+      135deg,
+      #00c6ff,
+      #0072ff
+    );
+
+  color: #ffffff;
+
+  border-color:
+    transparent;
+
+}
+
+</style>
+
+
+<div
+  class="class-selector"
+  id="classSelector">
+
+  <button
+    class="class-button active"
+    data-class="XII MIPA A">
+
+    XII MIPA A
+
+  </button>
+
+  <button
+    class="class-button"
+    data-class="XII MIPA B">
+
+    XII MIPA B
+
+  </button>
+
+  <button
+    class="class-button"
+    data-class="XII MIPA C">
+
+    XII MIPA C
+
+  </button>
+
+  <button
+    class="class-button"
+    data-class="XII MIPA D">
+
+    XII MIPA D
+
+  </button>
+
+  <button
+    class="class-button"
+    data-class="XII MIPA E">
+
+    XII MIPA E
+
+  </button>
+
+  <button
+    class="class-button"
+    data-class="XII MIPA F">
+
+    XII MIPA F
+
+  </button>
+
+</div>
+<script>
+
+/* =========================================================
+   BAGIAN 8E
+   SISTEM PEMILIHAN KELAS
+   ========================================================= */
+
+function selectClass(
+  className
+) {
+
+  CCTV_CONFIG.selectedClass =
+    className;
+
+
+  const buttons =
+    document.querySelectorAll(
+      ".class-button"
+    );
+
+
+  buttons.forEach(
+    button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.class ===
+        className
+      );
+
+    }
+  );
+
+
+  console.log(
+    "Kelas dipilih:",
+    className
+  );
+
+
+  /*
+    Kamera yang masuk berikutnya
+    akan dikaitkan dengan kelas ini.
+  */
+
+}
+
+
+/* =========================================================
+   EVENT BUTTON KELAS
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    const buttons =
+      document.querySelectorAll(
+        ".class-button"
+      );
+
+
+    buttons.forEach(
+      button => {
+
+        button.addEventListener(
+          "click",
+          () => {
+
+            selectClass(
+              button.dataset.class
+            );
+
+          }
+        );
+
+      }
+    );
+
+  }
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 8F
+   VALIDASI JUMLAH KAMERA
+   ========================================================= */
+
+function canConnectNewCamera() {
+
+  const active =
+    CCTV_CONFIG.cameras
+      .filter(
+        camera =>
+          camera.online === true
+      )
+      .length;
+
+
+  if (
+    active >=
+    CCTV_CONFIG.maxCamera
+  ) {
+
+    alert(
+      "Maksimal 4 kamera sedang aktif."
+    );
+
+    return false;
+
+  }
+
+
+  return true;
+
+}
+
+
+/* =========================================================
+   CARI SLOT KAMERA KOSONG
+   ========================================================= */
+
+function getAvailableCameraSlot() {
+
+  const freeCamera =
+    CCTV_CONFIG.cameras.find(
+      camera =>
+        camera.online === false
+    );
+
+
+  return freeCamera || null;
+
+}
+
+
+/* =========================================================
+   INFORMASI SLOT
+   ========================================================= */
+
+function showCameraSlots() {
+
+  CCTV_CONFIG.cameras
+    .forEach(
+      camera => {
+
+        console.log(
+          `${camera.name}: ${
+            camera.online
+              ? "ONLINE"
+              : "KOSONG"
+          }`
+        );
+
+      }
+    );
+
+}
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 9A
+   HALAMAN PERANGKAT KAMERA
+   ========================================================= */
+
+.camera-device-page {
+  display: none;
+
+  min-height: 100vh;
+
+  padding: 25px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      #123e63,
+      #050d17 55%
+    );
+
+  color: white;
+}
+
+.camera-device-card {
+
+  max-width: 600px;
+
+  margin: 30px auto;
+
+  background:
+    rgba(10, 30, 50, 0.95);
+
+  border:
+    1px solid
+    rgba(0, 210, 255, 0.25);
+
+  border-radius: 22px;
+
+  padding: 25px;
+
+  box-shadow:
+    0 15px 50px
+    rgba(0,0,0,0.4);
+
+}
+
+.camera-device-title {
+
+  font-size: 25px;
+
+  font-weight: 800;
+
+  margin-bottom: 8px;
+
+}
+
+.camera-device-info {
+
+  color: #91aac2;
+
+  font-size: 14px;
+
+  margin-bottom: 20px;
+
+}
+
+.camera-select {
+
+  width: 100%;
+
+  padding: 13px;
+
+  margin-bottom: 15px;
+
+  border-radius: 11px;
+
+  border:
+    1px solid
+    rgba(0, 200, 255, 0.25);
+
+  background: #071727;
+
+  color: white;
+
+  outline: none;
+
+}
+
+.camera-start-button {
+
+  width: 100%;
+
+  border: none;
+
+  padding: 14px;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #00c6ff,
+      #0072ff
+    );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+}
+
+.camera-start-button:active {
+
+  transform: scale(0.98);
+
+}
+
+.device-preview {
+
+  width: 100%;
+
+  margin-top: 20px;
+
+  border-radius: 16px;
+
+  background: #000;
+
+  display: none;
+
+}
+
+.device-status {
+
+  margin-top: 15px;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(0,0,0,0.25);
+
+  color: #8fa8c2;
+
+  font-size: 13px;
+
+}
+
+</style>
+<!-- =====================================================
+     BAGIAN 9B
+     HALAMAN PERANGKAT KAMERA
+     ===================================================== -->
+
+<section
+  class="camera-device-page"
+  id="cameraDevicePage">
+
+  <div class="camera-device-card">
+
+    <div class="camera-device-title">
+      📹 CCTV Camera Device
+    </div>
+
+    <div class="camera-device-info">
+      Perangkat ini digunakan sebagai kamera
+      yang mengirimkan video realtime ke
+      dashboard guru.
+    </div>
+
+
+    <select
+      id="deviceClassSelect"
+      class="camera-select">
+
+      <option value="XII MIPA A">
+        XII MIPA A
+      </option>
+
+      <option value="XII MIPA B">
+        XII MIPA B
+      </option>
+
+      <option
+        value="XII MIPA C"
+        selected>
+
+        XII MIPA C
+
+      </option>
+
+      <option value="XII MIPA D">
+        XII MIPA D
+      </option>
+
+      <option value="XII MIPA E">
+        XII MIPA E
+      </option>
+
+      <option value="XII MIPA F">
+        XII MIPA F
+      </option>
+
+    </select>
+
+
+    <select
+      id="deviceCameraSelect"
+      class="camera-select">
+
+      <option value="01">
+        Kamera 01
+      </option>
+
+      <option value="02">
+        Kamera 02
+      </option>
+
+      <option value="03">
+        Kamera 03
+      </option>
+
+      <option value="04">
+        Kamera 04
+      </option>
+
+    </select>
+
+
+    <button
+      class="camera-start-button"
+      id="startCameraButton">
+
+      📷 AKTIFKAN KAMERA
+
+    </button>
+
+
+    <video
+      id="deviceCameraPreview"
+      class="device-preview"
+      autoplay
+      muted
+      playsinline>
+    </video>
+
+
+    <div
+      class="device-status"
+      id="deviceCameraStatus">
+
+      Kamera belum diaktifkan.
+
+    </div>
+
+  </div>
+
+</section>
+<script>
+
+/* =========================================================
+   BAGIAN 9C
+   SISTEM PERANGKAT KAMERA
+   ========================================================= */
+
+let currentDeviceCamera =
+  null;
+
+let currentDeviceClass =
+  null;
+
+let deviceCameraStream =
+  null;
+
+
+/* =========================================================
+   CEK BROWSER
+   ========================================================= */
+
+function cameraSupported() {
+
+  return !!(
+    navigator.mediaDevices &&
+    navigator.mediaDevices.getUserMedia
+  );
+
+}
+
+
+/* =========================================================
+   STATUS PERANGKAT
+   ========================================================= */
+
+function updateDeviceStatus(
+  message
+) {
+
+  const status =
+    document.getElementById(
+      "deviceCameraStatus"
+    );
+
+
+  if (!status) return;
+
+
+  status.textContent =
+    message;
+
+}
+
+
+/* =========================================================
+   MULAI KAMERA PERANGKAT
+   ========================================================= */
+
+async function startDeviceCamera() {
+
+  if (!cameraSupported()) {
+
+    updateDeviceStatus(
+      "Browser tidak mendukung akses kamera."
+    );
+
+    return;
+
+  }
+
+
+  const classSelect =
+    document.getElementById(
+      "deviceClassSelect"
+    );
+
+
+  const cameraSelect =
+    document.getElementById(
+      "deviceCameraSelect"
+    );
+
+
+  currentDeviceClass =
+    classSelect.value;
+
+
+  currentDeviceCamera =
+    cameraSelect.value;
+
+
+  updateDeviceStatus(
+    "Meminta izin kamera..."
+  );
+
+
+  try {
+
+    deviceCameraStream =
+      await navigator.mediaDevices
+        .getUserMedia({
+
+          video: {
+
+            facingMode:
+              "environment",
+
+            width: {
+              ideal: 1280
+            },
+
+            height: {
+              ideal: 720
+            }
+
+          },
+
+          audio: false
+
+        });
+
+
+    const preview =
+      document.getElementById(
+        "deviceCameraPreview"
+      );
+
+
+    preview.srcObject =
+      deviceCameraStream;
+
+
+    preview.style.display =
+      "block";
+
+
+    updateDeviceStatus(
+
+      `Kamera ${currentDeviceCamera}
+       untuk ${currentDeviceClass}
+       sedang aktif.`
+
+    );
+
+
+    console.log(
+      "Device camera aktif:",
+      currentDeviceCamera,
+      currentDeviceClass
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      error
+    );
+
+
+    updateDeviceStatus(
+      "Kamera gagal dibuka. Periksa izin kamera browser."
+    );
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 9D
+   EVENT KAMERA
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    const button =
+      document.getElementById(
+        "startCameraButton"
+      );
+
+
+    if (!button) return;
+
+
+    button.addEventListener(
+      "click",
+      async () => {
+
+        await startDeviceCamera();
+
+      }
+    );
+
+  }
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 9E
+   IDENTITAS KAMERA
+   ========================================================= */
+
+function saveCameraIdentity() {
+
+  if (
+    !currentDeviceCamera ||
+    !currentDeviceClass
+  ) {
+
+    return;
+
+  }
+
+
+  localStorage.setItem(
+    "AI_CCTV_CAMERA_NUMBER",
+    currentDeviceCamera
+  );
+
+
+  localStorage.setItem(
+    "AI_CCTV_CAMERA_CLASS",
+    currentDeviceClass
+  );
+
+
+  localStorage.setItem(
+    "AI_CCTV_CAMERA_ACTIVE",
+    "true"
+  );
+
+
+  updateDeviceStatus(
+
+    `Kamera ${currentDeviceCamera}
+     · ${currentDeviceClass}
+     · AKTIF`
+
+  );
+
+}
+
+
+/* =========================================================
+   PANGGIL SETELAH STREAM BERHASIL
+   ========================================================= */
+
+const oldStartDeviceCamera =
+  startDeviceCamera;
+
+
+startDeviceCamera =
+  async function() {
+
+    await oldStartDeviceCamera();
+
+    if (
+      deviceCameraStream
+    ) {
+
+      saveCameraIdentity();
+
+    }
+
+  };
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 9F
+   MATIKAN KAMERA
+   ========================================================= */
+
+function stopDeviceCamera() {
+
+  if (
+    deviceCameraStream
+  ) {
+
+    deviceCameraStream
+      .getTracks()
+      .forEach(
+        track => track.stop()
+      );
+
+    deviceCameraStream =
+      null;
+
+  }
+
+
+  const preview =
+    document.getElementById(
+      "deviceCameraPreview"
+    );
+
+
+  if (preview) {
+
+    preview.srcObject =
+      null;
+
+    preview.style.display =
+      "none";
+
+  }
+
+
+  localStorage.setItem(
+    "AI_CCTV_CAMERA_ACTIVE",
+    "false"
+  );
+
+
+  updateDeviceStatus(
+    "Kamera telah dimatikan."
+  );
+
+}
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 10A
+   PANEL KONEKSI GURU
+   ========================================================= */
+
+.teacher-connection-panel {
+
+  margin-top: 20px;
+
+  padding: 20px;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #081b30,
+      #102f4a
+    );
+
+  border:
+    1px solid
+    rgba(0, 210, 255, 0.25);
+
+}
+
+.teacher-connection-title {
+
+  color: #ffffff;
+
+  font-size: 20px;
+
+  font-weight: 800;
+
+  margin-bottom: 8px;
+
+}
+
+.teacher-connection-info {
+
+  color: #91a9bf;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+}
+
+.teacher-code {
+
+  margin-top: 15px;
+
+  padding: 14px;
+
+  background: #04101d;
+
+  border-radius: 12px;
+
+  color: #39e6ff;
+
+  font-family: monospace;
+
+  font-size: 18px;
+
+  text-align: center;
+
+  letter-spacing: 2px;
+
+}
+
+</style>
+<script>
+
+/* =========================================================
+   BAGIAN 10B
+   IDENTITAS DASHBOARD GURU
+   ========================================================= */
+
+const TEACHER_DASHBOARD = {
+
+  /*
+    Kode ini hanya identitas
+    dashboard prototype.
+  */
+
+  code: "GURU-CCTV",
+
+  connected: false,
+
+  peer: null
+
+};
+
+
+/* =========================================================
+   TAMPILKAN KODE GURU
+   ========================================================= */
+
+function showTeacherCode() {
+
+  const element =
+    document.getElementById(
+      "teacherConnectionCode"
+    );
+
+
+  if (!element) return;
+
+
+  element.textContent =
+    TEACHER_DASHBOARD.code;
+
+}
+
+
+/* =========================================================
+   STATUS GURU
+   ========================================================= */
+
+function setTeacherConnected(
+  state
+) {
+
+  TEACHER_DASHBOARD.connected =
+    state;
+
+
+  const status =
+    document.getElementById(
+      "teacherConnectionStatus"
+    );
+
+
+  if (!status) return;
+
+
+  if (state) {
+
+    status.textContent =
+      "🟢 DASHBOARD GURU ONLINE";
+
+    status.style.color =
+      "#25e6a5";
+
+  }
+
+  else {
+
+    status.textContent =
+      "🔴 DASHBOARD GURU OFFLINE";
+
+    status.style.color =
+      "#ff6675";
+
+  }
+
+}
+
+</script>
+<!-- =====================================================
+     BAGIAN 10C
+     PANEL KONEKSI GURU
+     ===================================================== -->
+
+<div
+  class="teacher-connection-panel">
+
+  <div class="teacher-connection-title">
+
+    🔗 Koneksi Dashboard Guru
+
+  </div>
+
+
+  <div
+    class="teacher-connection-info">
+
+    Gunakan dashboard ini sebagai pusat
+    penerimaan kamera CCTV dari perangkat
+    yang telah terdaftar.
+
+  </div>
+
+
+  <div
+    class="teacher-code"
+    id="teacherConnectionCode">
+
+    GURU-CCTV
+
+  </div>
+
+
+  <div
+    id="teacherConnectionStatus"
+    class="teacher-connection-info"
+    style="margin-top:12px;">
+
+    🔴 DASHBOARD GURU OFFLINE
+
+  </div>
+
+</div>
+<script>
+
+/* =========================================================
+   BAGIAN 10D
+   INISIALISASI GURU
+   ========================================================= */
+
+async function initializeTeacherDashboard() {
+
+  try {
+
+    await loadPeerJS();
+
+
+    TEACHER_DASHBOARD.peer =
+      new Peer();
+
+
+    TEACHER_DASHBOARD.peer.on(
+      "open",
+      id => {
+
+        TEACHER_DASHBOARD.peerId =
+          id;
+
+
+        setTeacherConnected(
+          true
+        );
+
+
+        console.log(
+          "Dashboard guru aktif:",
+          id
+        );
+
+      }
+    );
+
+
+    TEACHER_DASHBOARD.peer.on(
+      "error",
+      error => {
+
+        console.error(
+          "Teacher peer error:",
+          error
+        );
+
+
+        setTeacherConnected(
+          false
+        );
+
+      }
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      error
+    );
+
+
+    setTeacherConnected(
+      false
+    );
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 10E
+   MENERIMA PANGGILAN KAMERA
+   ========================================================= */
+
+function setupTeacherCameraReceiver() {
+
+  const peer =
+    TEACHER_DASHBOARD.peer;
+
+
+  if (!peer) {
+
+    console.log(
+      "Peer guru belum siap."
+    );
+
+    return;
+
+  }
+
+
+  peer.on(
+    "call",
+    call => {
+
+      console.log(
+        "Ada kamera masuk:",
+        call.peer
+      );
+
+
+      /*
+        Kita jawab panggilan kamera.
+        Stream video akan diterima
+        setelah proses WebRTC selesai.
+      */
+
+      call.answer(
+        new MediaStream()
+      );
+
+
+      call.on(
+        "stream",
+        remoteStream => {
+
+          console.log(
+            "Stream kamera diterima:",
+            call.peer
+          );
+
+
+          /*
+            Ambil nomor kamera
+            dari identitas peer.
+          */
+
+          const cameraNumber =
+            getCameraNumberFromPeer(
+              call.peer
+            );
+
+
+          if (
+            cameraNumber
+          ) {
+
+            setCameraOnline(
+              cameraNumber,
+              remoteStream,
+              CCTV_CONFIG.selectedClass
+            );
+
+
+            updateCameraCounter();
+
+
+            activateCameraAI(
+              cameraNumber
+            );
+
+          }
+
+        }
+      );
+
+
+      call.on(
+        "close",
+        () => {
+
+          const cameraNumber =
+            getCameraNumberFromPeer(
+              call.peer
+            );
+
+
+          if (
+            cameraNumber
+          ) {
+
+            setCameraOffline(
+              cameraNumber
+            );
+
+
+            updateCameraCounter();
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 10F
+   MEMBACA NOMOR KAMERA DARI PEER ID
+   ========================================================= */
+
+function getCameraNumberFromPeer(
+  peerId
+) {
+
+  if (!peerId) {
+
+    return null;
+
+  }
+
+
+  /*
+    Format:
+
+    CCTV-GURU-CCTV-01-XXXXXX
+
+    CCTV-GURU-CCTV-02-XXXXXX
+
+    CCTV-GURU-CCTV-03-XXXXXX
+
+    CCTV-GURU-CCTV-04-XXXXXX
+  */
+
+
+  const match =
+    peerId.match(
+      /-(01|02|03|04)-/
+    );
+
+
+  if (!match) {
+
+    console.warn(
+      "Nomor kamera tidak ditemukan:",
+      peerId
+    );
+
+    return null;
+
+  }
+
+
+  return match[1];
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 10G
+   START DASHBOARD GURU
+   ========================================================= */
+
+async function startTeacherSystem() {
+
+  console.log(
+    "Memulai sistem dashboard guru..."
+  );
+
+
+  createCameraDashboard();
+
+
+  updateCameraCounter();
+
+
+  showTeacherCode();
+
+
+  await initializeTeacherDashboard();
+
+
+  setupTeacherCameraReceiver();
+
+
+  monitorAllCameras();
+
+
+  console.log(
+    "Sistem dashboard guru siap."
+  );
+
+}
+
+
+/* =========================================================
+   JALANKAN SAAT HALAMAN SIAP
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    startTeacherSystem();
+
+  }
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 10H
+   PENGAMAN MULTI CAMERA
+   ========================================================= */
+
+function registerIncomingCamera(
+  cameraNumber,
+  stream,
+  className
+) {
+
+  /*
+    Pastikan nomor kamera
+    hanya 01 sampai 04.
+  */
+
+  const allowed =
+    ["01", "02", "03", "04"];
+
+
+  if (
+    !allowed.includes(
+      cameraNumber
+    )
+  ) {
+
+    console.warn(
+      "Nomor kamera tidak valid:",
+      cameraNumber
+    );
+
+    return false;
+
+  }
+
+
+  /*
+    Cari slot kamera.
+  */
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item =>
+        item.number ===
+        cameraNumber
+    );
+
+
+  if (!camera) {
+
+    return false;
+
+  }
+
+
+  /*
+    Jangan menolak kamera lain
+    hanya karena kamera 01 sudah aktif.
+  */
+
+  camera.online = true;
+
+  camera.className =
+    className ||
+    "Tidak diketahui";
+
+
+  setCameraOnline(
+    cameraNumber,
+    stream,
+    camera.className
+  );
+
+
+  updateCameraCounter();
+
+
+  activateCameraAI(
+    cameraNumber
+  );
+
+
+  return true;
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 10I
+   STATUS 4 KAMERA
+   ========================================================= */
+
+function getCameraStatusSummary() {
+
+  return CCTV_CONFIG.cameras.map(
+    camera => ({
+
+      number:
+        camera.number,
+
+      name:
+        camera.name,
+
+      online:
+        camera.online,
+
+      className:
+        camera.className
+
+    })
+  );
+
+}
+
+
+function printCameraStatus() {
+
+  const status =
+    getCameraStatusSummary();
+
+
+  console.table(
+    status
+  );
+
+}
+
+
+/* =========================================================
+   CEK SETIAP 3 DETIK
+   ========================================================= */
+
+setInterval(
+  () => {
+
+    updateCameraCounter();
+
+  },
+  3000
+);
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 11A
+   PANEL SIGNALLING
+   ========================================================= */
+
+.signaling-panel {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #071a2d,
+      #123652
+    );
+
+  border:
+    1px solid
+    rgba(0, 210, 255, 0.25);
+}
+
+.signaling-title {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.signaling-status {
+  color: #8fa9c0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.signaling-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 12px;
+  padding: 8px 12px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  color: #9db6ca;
+  font-size: 12px;
+}
+
+.signaling-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5368;
+}
+
+.signaling-dot.connected {
+  background: #27e6a5;
+  box-shadow:
+    0 0 10px #27e6a5;
+}
+
+</style>
+<script>
+
+/* =========================================================
+   BAGIAN 11B
+   KONFIGURASI SIGNALLING
+   ========================================================= */
+
+/*
+  PENTING:
+
+  GitHub Pages tidak menjalankan server Node.js.
+
+  Karena itu alamat server signalling
+  dibuat terpisah dari halaman GitHub.
+
+  Untuk prototype, konfigurasi ini
+  disiapkan terlebih dahulu.
+*/
+
+const SIGNALING_CONFIG = {
+
+  enabled: false,
+
+  serverUrl: "",
+
+  reconnectDelay: 3000,
+
+  maxReconnectAttempt: 10
+
+};
+
+
+let signalingSocket = null;
+
+let signalingConnected = false;
+
+let reconnectAttempt = 0;
+
+
+/* =========================================================
+   STATUS SIGNALLING
+   ========================================================= */
+
+function setSignalingStatus(
+  connected,
+  message
+) {
+
+  signalingConnected =
+    connected;
+
+
+  const text =
+    document.getElementById(
+      "signalingStatus"
+    );
+
+
+  const dot =
+    document.getElementById(
+      "signalingDot"
+    );
+
+
+  if (text) {
+
+    text.textContent =
+      message;
+
+  }
+
+
+  if (dot) {
+
+    dot.classList.toggle(
+      "connected",
+      connected
+    );
+
+  }
+
+}
+
+</script>
+<!-- =====================================================
+     BAGIAN 11C
+     STATUS SIGNALLING
+     ===================================================== -->
+
+<div class="signaling-panel">
+
+  <div class="signaling-title">
+
+    🔗 Sistem Koneksi CCTV
+
+  </div>
+
+  <div
+    class="signaling-status">
+
+    Sistem ini digunakan untuk membantu
+    perangkat kamera menemukan dashboard
+    guru sebelum koneksi WebRTC dibuat.
+
+  </div>
+
+  <div class="signaling-indicator">
+
+    <span
+      class="signaling-dot"
+      id="signalingDot">
+    </span>
+
+    <span
+      id="signalingStatus">
+
+      Signalling belum dikonfigurasi
+
+    </span>
+
+  </div>
+
+</div>
+<script>
+
+/* =========================================================
+   BAGIAN 11D
+   KONEKSI WEBSOCKET
+   ========================================================= */
+
+function connectSignaling() {
+
+  /*
+    Jangan mencoba koneksi
+    apabila server belum diisi.
+  */
+
+  if (
+    !SIGNALING_CONFIG.enabled ||
+    !SIGNALING_CONFIG.serverUrl
+  ) {
+
+    setSignalingStatus(
+      false,
+      "Signalling server belum dikonfigurasi."
+    );
+
+    return;
+
+  }
+
+
+  try {
+
+    signalingSocket =
+      new WebSocket(
+        SIGNALING_CONFIG.serverUrl
+      );
+
+
+    signalingSocket.onopen =
+      () => {
+
+        signalingConnected =
+          true;
+
+        reconnectAttempt =
+          0;
+
+
+        setSignalingStatus(
+          true,
+          "Signalling server terhubung."
+        );
+
+
+        registerDeviceToSignaling();
+
+      };
+
+
+    signalingSocket.onmessage =
+      event => {
+
+        handleSignalingMessage(
+          event.data
+        );
+
+      };
+
+
+    signalingSocket.onerror =
+      error => {
+
+        console.error(
+          "Signalling error:",
+          error
+        );
+
+      };
+
+
+    signalingSocket.onclose =
+      () => {
+
+        signalingConnected =
+          false;
+
+
+        setSignalingStatus(
+          false,
+          "Signalling server terputus."
+        );
+
+
+        scheduleSignalingReconnect();
+
+      };
+
+
+  } catch (error) {
+
+    console.error(
+      "WebSocket gagal:",
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   RECONNECT
+   ========================================================= */
+
+function scheduleSignalingReconnect() {
+
+  if (
+    reconnectAttempt >=
+    SIGNALING_CONFIG.maxReconnectAttempt
+  ) {
+
+    return;
+
+  }
+
+
+  reconnectAttempt++;
+
+
+  setTimeout(
+    () => {
+
+      connectSignaling();
+
+    },
+    SIGNALING_CONFIG.reconnectDelay
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11E
+   REGISTER DEVICE
+   ========================================================= */
+
+function registerDeviceToSignaling() {
+
+  if (
+    !signalingSocket ||
+    signalingSocket.readyState !==
+    WebSocket.OPEN
+  ) {
+
+    return;
+
+  }
+
+
+  /*
+    Tentukan apakah perangkat
+    adalah guru atau kamera.
+  */
+
+  const isCamera =
+    !!currentDeviceCamera;
+
+
+  const payload = {
+
+    type:
+      "register",
+
+    role:
+      isCamera
+        ? "camera"
+        : "teacher",
+
+    cameraNumber:
+      isCamera
+        ? currentDeviceCamera
+        : null,
+
+    className:
+      isCamera
+        ? currentDeviceClass
+        : CCTV_CONFIG.selectedClass,
+
+    peerId:
+      isCamera
+        ? (
+          cameraPeer
+            ? cameraPeer.id
+            : null
+        )
+        : (
+          TEACHER_DASHBOARD.peer
+            ? TEACHER_DASHBOARD.peer.id
+            : null
+        )
+
+  };
+
+
+  signalingSocket.send(
+    JSON.stringify(
+      payload
+    )
+  );
+
+
+  console.log(
+    "Device registered:",
+    payload
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11F
+   HANDLER SIGNALLING
+   ========================================================= */
+
+function handleSignalingMessage(
+  rawMessage
+) {
+
+  let message;
+
+
+  try {
+
+    message =
+      JSON.parse(
+        rawMessage
+      );
+
+  } catch (error) {
+
+    console.warn(
+      "Pesan signalling tidak valid."
+    );
+
+    return;
+
+  }
+
+
+  console.log(
+    "SIGNAL:",
+    message
+  );
+
+
+  switch (
+    message.type
+  ) {
+
+    case "camera_available":
+
+      handleCameraAvailable(
+        message
+      );
+
+      break;
+
+
+    case "camera_removed":
+
+      handleCameraRemoved(
+        message
+      );
+
+      break;
+
+
+    case "teacher_available":
+
+      handleTeacherAvailable(
+        message
+      );
+
+      break;
+
+
+    default:
+
+      console.log(
+        "Pesan tidak dikenal:",
+        message.type
+      );
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11G
+   KAMERA TERSEDIA
+   ========================================================= */
+
+function handleCameraAvailable(
+  message
+) {
+
+  const number =
+    message.cameraNumber;
+
+
+  const peerId =
+    message.peerId;
+
+
+  const className =
+    message.className;
+
+
+  if (
+    !number ||
+    !peerId
+  ) {
+
+    return;
+
+  }
+
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item =>
+        item.number === number
+    );
+
+
+  if (!camera) {
+
+    return;
+
+  }
+
+
+  camera.peerId =
+    peerId;
+
+
+  camera.className =
+    className ||
+    "Tidak diketahui";
+
+
+  console.log(
+    `Kamera ${number} tersedia untuk ${className}.`
+  );
+
+
+  /*
+    Jika perangkat ini adalah guru,
+    langsung coba hubungkan kamera.
+  */
+
+  if (
+    TEACHER_DASHBOARD.peer
+  ) {
+
+    connectCameraToDashboard(
+      peerId,
+      number
+    );
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11H
+   KAMERA TERPUTUS
+   ========================================================= */
+
+function handleCameraRemoved(
+  message
+) {
+
+  const number =
+    message.cameraNumber;
+
+
+  if (!number) {
+
+    return;
+
+  }
+
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item =>
+        item.number === number
+    );
+
+
+  if (!camera) {
+
+    return;
+
+  }
+
+
+  camera.peerId =
+    null;
+
+
+  camera.online =
+    false;
+
+
+  setCameraOffline(
+    number
+  );
+
+
+  updateCameraCounter();
+
+
+  console.log(
+    `Kamera ${number} terputus.`
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11I
+   GURU TERSEDIA
+   ========================================================= */
+
+function handleTeacherAvailable(
+  message
+) {
+
+  const teacherPeerId =
+    message.peerId;
+
+
+  if (!teacherPeerId) {
+
+    return;
+
+  }
+
+
+  console.log(
+    "Dashboard guru tersedia:",
+    teacherPeerId
+  );
+
+
+  /*
+    Jika perangkat adalah kamera,
+    simpan ID guru.
+  */
+
+  if (
+    cameraPeer &&
+    currentDeviceCamera
+  ) {
+
+    localStorage.setItem(
+      "AI_CCTV_TEACHER_PEER",
+      teacherPeerId
+    );
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11J
+   REGISTER OTOMATIS
+   ========================================================= */
+
+function registerCurrentDevice() {
+
+  if (
+    signalingConnected
+  ) {
+
+    registerDeviceToSignaling();
+
+    return;
+
+  }
+
+
+  /*
+    Kalau signalling belum tersedia,
+    sistem tetap berjalan sebagai
+    prototype lokal.
+  */
+
+  console.log(
+    "Signalling belum aktif."
+  );
+
+}
+
+
+/* =========================================================
+   JALANKAN SETELAH PEER SIAP
+   ========================================================= */
+
+function afterPeerReady() {
+
+  registerCurrentDevice();
+
+}
+
+
+/* =========================================================
+   INISIALISASI SIGNALLING
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    connectSignaling();
+
+  }
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11K
+   PEMETAAN KAMERA DAN KELAS
+   ========================================================= */
+
+function getCameraClass(
+  cameraNumber
+) {
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item =>
+        item.number === cameraNumber
+    );
+
+
+  if (!camera) {
+
+    return null;
+
+  }
+
+
+  return camera.className;
+
+}
+
+
+/* =========================================================
+   CEK KAMERA SESUAI KELAS
+   ========================================================= */
+
+function getCamerasByClass(
+  className
+) {
+
+  return CCTV_CONFIG.cameras
+    .filter(
+      camera =>
+        camera.className ===
+        className
+    );
+
+}
+
+
+/* =========================================================
+   TAMPILKAN KAMERA KELAS
+   ========================================================= */
+
+function showSelectedClassCameras() {
+
+  const selected =
+    CCTV_CONFIG.selectedClass;
+
+
+  const cameras =
+    getCamerasByClass(
+      selected
+    );
+
+
+  console.log(
+    `Kamera untuk ${selected}:`,
+    cameras
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 11L
+   TES SISTEM
+   ========================================================= */
+
+function runCCTVConnectionTest() {
+
+  console.log(
+    "================================"
+  );
+
+  console.log(
+    "AI CCTV CONNECTION TEST"
+  );
+
+  console.log(
+    "================================"
+  );
+
+
+  console.log(
+    "Dashboard guru:",
+    TEACHER_DASHBOARD.connected
+  );
+
+
+  console.log(
+    "Signalling:",
+    signalingConnected
+  );
+
+
+  console.log(
+    "Kamera:",
+    getCameraStatusSummary()
+  );
+
+
+  console.log(
+    "Kelas aktif:",
+    CCTV_CONFIG.selectedClass
+  );
+
+
+  console.log(
+    "================================"
+  );
+
+}
+
+
+/* =========================================================
+   TEST OTOMATIS
+   ========================================================= */
+
+setTimeout(
+  () => {
+
+    runCCTVConnectionTest();
+
+  },
+  2000
+);
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 12A
+   PANEL AI ANALYSIS
+   ========================================================= */
+
+.ai-analysis-panel {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #071a2d,
+      #102f4a
+    );
+
+  border:
+    1px solid
+    rgba(0, 220, 255, 0.22);
+}
+
+.ai-analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.ai-analysis-title {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ai-live-badge {
+  padding: 7px 12px;
+  border-radius: 20px;
+
+  background:
+    rgba(0, 255, 170, 0.12);
+
+  color: #28e5aa;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ai-analysis-description {
+  margin-top: 8px;
+  color: #8fa8c0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-result-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ai-result-card {
+  padding: 15px;
+  border-radius: 14px;
+
+  background:
+    rgba(0, 0, 0, 0.22);
+
+  border:
+    1px solid
+    rgba(255,255,255,0.06);
+}
+
+.ai-result-number {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ai-result-label {
+  color: #7f9ab3;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+@media(max-width:700px) {
+
+  .ai-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+<!-- =====================================================
+     BAGIAN 12B
+     AI ANALYSIS
+     ===================================================== -->
+
+<section
+  class="ai-analysis-panel"
+  id="aiAnalysisPanel">
+
+  <div class="ai-analysis-header">
+
+    <div class="ai-analysis-title">
+      🤖 AI Camera Analysis
+    </div>
+
+    <div class="ai-live-badge">
+      ● REALTIME
+    </div>
+
+  </div>
+
+  <div class="ai-analysis-description">
+
+    Sistem menganalisis perubahan gambar
+    dari kamera realtime. Hasil deteksi
+    digunakan sebagai indikator aktivitas,
+    bukan sebagai keputusan otomatis.
+
+  </div>
+
+
+  <div class="ai-result-grid">
+
+    <div class="ai-result-card">
+
+      <div
+        class="ai-result-number"
+        id="aiMotionCount">
+
+        0
+
+      </div>
+
+      <div class="ai-result-label">
+        Gerakan terdeteksi
+      </div>
+
+    </div>
+
+
+    <div class="ai-result-card">
+
+      <div
+        class="ai-result-number"
+        id="aiActiveCamera">
+
+        0
+
+      </div>
+
+      <div class="ai-result-label">
+        Kamera aktif
+      </div>
+
+    </div>
+
+
+    <div class="ai-result-card">
+
+      <div
+        class="ai-result-number"
+        id="aiEventCount">
+
+        0
+
+      </div>
+
+      <div class="ai-result-label">
+        Event hari ini
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<script>
+
+/* =========================================================
+   BAGIAN 12C
+   DATA AI
+   ========================================================= */
+
+const AI_SYSTEM = {
+
+  motionCount: 0,
+
+  eventCount: 0,
+
+  lastEvents: [],
+
+  maxEvents: 100
+
+};
+
+
+/* =========================================================
+   UPDATE STATISTIK AI
+   ========================================================= */
+
+function updateAIStatistics() {
+
+  const motion =
+    document.getElementById(
+      "aiMotionCount"
+    );
+
+  const active =
+    document.getElementById(
+      "aiActiveCamera"
+    );
+
+  const events =
+    document.getElementById(
+      "aiEventCount"
+    );
+
+
+  if (motion) {
+
+    motion.textContent =
+      AI_SYSTEM.motionCount;
+
+  }
+
+
+  if (active) {
+
+    active.textContent =
+      getActiveCameraCount();
+
+  }
+
+
+  if (events) {
+
+    events.textContent =
+      AI_SYSTEM.eventCount;
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 12D
+   EVENT AI DARI KAMERA
+   ========================================================= */
+
+function registerRealMotion(
+  cameraNumber,
+  intensity
+) {
+
+  AI_SYSTEM.motionCount++;
+
+  AI_SYSTEM.eventCount++;
+
+
+  const event = {
+
+    id:
+      Date.now(),
+
+    camera:
+      cameraNumber,
+
+    className:
+      getCameraClass(
+        cameraNumber
+      ) ||
+      CCTV_CONFIG.selectedClass,
+
+    time:
+      new Date()
+        .toLocaleTimeString(
+          "id-ID"
+        ),
+
+    intensity:
+      Math.round(
+        intensity
+      ),
+
+    type:
+      "Perubahan gerakan terdeteksi",
+
+    source:
+      "Video kamera realtime"
+
+  };
+
+
+  AI_SYSTEM.lastEvents.unshift(
+    event
+  );
+
+
+  if (
+    AI_SYSTEM.lastEvents.length >
+    AI_SYSTEM.maxEvents
+  ) {
+
+    AI_SYSTEM.lastEvents.pop();
+
+  }
+
+
+  addCameraEvent(
+    event
+  );
+
+
+  updateAIStatistics();
+
+
+  console.log(
+    "AI EVENT:",
+    event
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 12E
+   KATEGORI AKTIVITAS
+   ========================================================= */
+
+/*
+  Catatan:
+
+  Dari perubahan frame saja kita tidak boleh
+  mengklaim bahwa seseorang pasti memakai HP,
+  berkelahi, atau melakukan pelanggaran.
+
+  Untuk klasifikasi seperti itu diperlukan
+  model computer vision khusus.
+
+  Bagian ini hanya mengelompokkan berdasarkan
+  intensitas perubahan gambar.
+*/
+
+function classifyMotion(
+  intensity
+) {
+
+  if (
+    intensity >= 45
+  ) {
+
+    return "Gerakan tinggi";
+
+  }
+
+
+  if (
+    intensity >= 25
+  ) {
+
+    return "Aktivitas sedang";
+
+  }
+
+
+  return "Gerakan ringan";
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 12F
+   LOG AI
+   ========================================================= */
+
+function addCameraEvent(
+  event
+) {
+
+  const log =
+    document.getElementById(
+      "cameraEventLog"
+    );
+
+
+  if (!log) return;
+
+
+  const item =
+    document.createElement(
+      "div"
+    );
+
+
+  item.className =
+    "ai-event";
+
+
+  const category =
+    classifyMotion(
+      event.intensity
+    );
+
+
+  item.innerHTML = `
+
+    <strong>
+      📹 Kamera ${event.camera}
+    </strong>
+
+    <br>
+
+    🏫 ${event.className}
+
+    <br>
+
+    🔎 ${category}
+
+    <br>
+
+    🕐 ${event.time}
+
+    <br>
+
+    <small>
+      Intensitas perubahan:
+      ${event.intensity}
+    </small>
+
+  `;
+
+
+  log.prepend(
+    item
+  );
+
+
+  /*
+    Batasi jumlah log di layar.
+  */
+
+  while (
+    log.children.length >
+    50
+  ) {
+
+    log.removeChild(
+      log.lastElementChild
+    );
+
+  }
+
+}
+
+</script>
+<style>
+
+/* =========================================================
+   BAGIAN 13A
+   KONTROL KAMERA
+   ========================================================= */
+
+.camera-control-panel {
+
+  margin-top: 20px;
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #081b30,
+      #0d2943
+    );
+
+  border:
+    1px solid
+    rgba(0, 200, 255, 0.2);
+
+}
+
+.camera-control-title {
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  font-weight: 800;
+
+  margin-bottom: 15px;
+
+}
+
+.camera-control-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 10px;
+
+}
+
+.camera-control-button {
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 11px;
+
+  background:
+    #102f4a;
+
+  color: #b8d1e5;
+
+  cursor: pointer;
+
+  font-weight: 700;
+
+}
+
+.camera-control-button:hover {
+
+  background:
+    #12486d;
+
+  color: #ffffff;
+
+}
+
+.camera-control-button.active {
+
+  background:
+    linear-gradient(
+      135deg,
+      #00c6ff,
+      #0072ff
+    );
+
+  color: #ffffff;
+
+}
+
+@media(max-width:650px) {
+
+  .camera-control-grid {
+
+    grid-template-columns:
+      repeat(2, 1fr);
+
+  }
+
+}
+
+</style>
+<!-- =====================================================
+     BAGIAN 13B
+     KONTROL KAMERA
+     ===================================================== -->
+
+<div
+  class="camera-control-panel">
+
+  <div class="camera-control-title">
+
+    🎛️ Kontrol Kamera
+
+  </div>
+
+
+  <div class="camera-control-grid">
+
+    <button
+      class="camera-control-button"
+      data-camera-control="01">
+
+      Kamera 01
+
+    </button>
+
+
+    <button
+      class="camera-control-button"
+      data-camera-control="02">
+
+      Kamera 02
+
+    </button>
+
+
+    <button
+      class="camera-control-button"
+      data-camera-control="03">
+
+      Kamera 03
+
+    </button>
+
+
+    <button
+      class="camera-control-button"
+      data-camera-control="04">
+
+      Kamera 04
+
+    </button>
+
+  </div>
+
+</div>
+<script>
+
+/* =========================================================
+   BAGIAN 13C
+   KONTROL SLOT KAMERA
+   ========================================================= */
+
+function focusCamera(
+  cameraNumber
+) {
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item =>
+        item.number ===
+        cameraNumber
+    );
+
+
+  if (!camera) return;
+
+
+  const element =
+    document.getElementById(
+      camera.id
+    );
+
+
+  if (!element) return;
+
+
+  element.scrollIntoView({
+
+    behavior:
+      "smooth",
+
+    block:
+      "center"
+
+  });
+
+
+  document
+    .querySelectorAll(
+      "[data-camera-control]"
+    )
+    .forEach(
+      button => {
+
+        button.classList.toggle(
+          "active",
+          button.dataset.cameraControl ===
+          cameraNumber
+        );
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   EVENT TOMBOL
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    document
+      .querySelectorAll(
+        "[data-camera-control]"
+      )
+      .forEach(
+        button => {
+
+          button.addEventListener(
+            "click",
+            () => {
+
+              focusCamera(
+                button.dataset.cameraControl
+              );
+
+            }
+          );
+
+        }
+      );
+
+  }
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 14A
+   WEBRTC CAMERA CALL
+   ========================================================= */
+
+async function callRealCamera(
+  peerId,
+  cameraNumber
+) {
+
+  if (
+    !TEACHER_DASHBOARD.peer
+  ) {
+
+    console.error(
+      "Peer guru belum aktif."
+    );
+
+    return;
+
+  }
+
+
+  try {
+
+    /*
+      Kamera tidak perlu mengirim
+      kamera guru.
+
+      Kita menggunakan stream kosong
+      sebagai media awal dan kamera
+      akan menjawab dengan stream miliknya.
+    */
+
+    const call =
+      TEACHER_DASHBOARD.peer.call(
+        peerId,
+        new MediaStream()
+      );
+
+
+    call.on(
+      "stream",
+      remoteStream => {
+
+        registerIncomingCamera(
+          cameraNumber,
+          remoteStream,
+          CCTV_CONFIG.selectedClass
+        );
+
+
+        /*
+          Mulai AI setelah video
+          benar-benar menerima stream.
+        */
+
+        const camera =
+          CCTV_CONFIG.cameras.find(
+            item =>
+              item.number ===
+              cameraNumber
+          );
+
+
+        if (camera) {
+
+          const video =
+            document.getElementById(
+              `${camera.id}-video`
+            );
+
+
+          if (video) {
+
+            video.srcObject =
+              remoteStream;
+
+
+            video.play()
+              .catch(
+                () => {}
+              );
+
+
+            startMotionDetection(
+              cameraNumber,
+              video
+            );
+
+          }
+
+        }
+
+      }
+    );
+
+
+    call.on(
+      "close",
+      () => {
+
+        setCameraOffline(
+          cameraNumber
+        );
+
+        updateCameraCounter();
+        updateAIStatistics();
+
+      }
+    );
+
+
+    call.on(
+      "error",
+      error => {
+
+        console.error(
+          `Kamera ${cameraNumber} error:`,
+          error
+        );
+
+      }
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      "WebRTC call error:",
+      error
+    );
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 14B
+   CAMERA ANSWER
+   ========================================================= */
+
+function setupCameraPeerAnswer() {
+
+  if (!cameraPeer) {
+
+    return;
+
+  }
+
+
+  cameraPeer.on(
+    "call",
+    call => {
+
+      console.log(
+        "Permintaan koneksi dari guru."
+      );
+
+
+      if (
+        !deviceCameraStream
+      ) {
+
+        console.warn(
+          "Kamera belum memiliki stream."
+        );
+
+        return;
+
+      }
+
+
+      /*
+        INI BAGIAN PENTING:
+
+        Kamera menjawab menggunakan
+        stream kamera HP yang asli.
+      */
+
+      call.answer(
+        deviceCameraStream
+      );
+
+
+      call.on(
+        "close",
+        () => {
+
+          console.log(
+            "Koneksi guru ditutup."
+          );
+
+        }
+      );
+
+
+      call.on(
+        "error",
+        error => {
+
+          console.error(
+            "Camera call error:",
+            error
+          );
+
+        }
+      );
+
+    }
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 14C
+   HUBUNGKAN CAMERA PEER
+   ========================================================= */
+
+function connectCameraToTeacher() {
+
+  const teacherPeerId =
+    localStorage.getItem(
+      "AI_CCTV_TEACHER_PEER"
+    );
+
+
+  if (
+    !teacherPeerId
+  ) {
+
+    updateDeviceStatus(
+      "Menunggu dashboard guru..."
+    );
+
+    return;
+
+  }
+
+
+  if (
+    !cameraPeer
+  ) {
+
+    return;
+
+  }
+
+
+  if (
+    !deviceCameraStream
+  ) {
+
+    updateDeviceStatus(
+      "Aktifkan kamera terlebih dahulu."
+    );
+
+    return;
+
+  }
+
+
+  /*
+    Kamera tidak perlu memanggil
+    guru terlebih dahulu.
+
+    Guru akan memanggil kamera
+    menggunakan Peer ID kamera.
+  */
+
+  updateDeviceStatus(
+
+    `Kamera ${currentDeviceCamera}
+     siap menerima koneksi guru.`
+
+  );
+
+
+  console.log(
+    "Teacher Peer:",
+    teacherPeerId
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 14D
+   SETUP CAMERA PEER
+   ========================================================= */
+
+function setupActiveCameraConnection() {
+
+  if (
+    !cameraPeer
+  ) {
+
+    return;
+
+  }
+
+
+  setupCameraPeerAnswer();
+
+  connectCameraToTeacher();
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 14E
+   START CAMERA FINAL
+   ========================================================= */
+
+async function startCameraFinal() {
+
+  await startDeviceCamera();
+
+
+  if (
+    !deviceCameraStream
+  ) {
+
+    return;
+
+  }
+
+
+  /*
+    Setelah stream berhasil,
+    buat Peer kamera.
+  */
+
+  if (
+    !cameraPeer
+  ) {
+
+    await loadPeerJS();
+
+
+    const randomId =
+      Math.random()
+        .toString(36)
+        .substring(2, 8)
+        .toUpperCase();
+
+
+    const peerId =
+      `CCTV-GURU-CCTV-${currentDeviceCamera}-${randomId}`;
+
+
+    cameraPeer =
+      new Peer(
+        peerId
+      );
+
+
+    cameraPeer.on(
+      "open",
+      id => {
+
+        console.log(
+          "Camera Peer:",
+          id
+        );
+
+
+        localStorage.setItem(
+          "AI_CCTV_CAMERA_PEER",
+          id
+        );
+
+
+        setupActiveCameraConnection();
+
+
+        registerCurrentDevice();
+
+      }
+    );
+
+
+    cameraPeer.on(
+      "error",
+      error => {
+
+        console.error(
+          "Camera Peer error:",
+          error
+        );
+
+        updateDeviceStatus(
+          "Koneksi kamera gagal."
+        );
+
+      }
+    );
+
+  }
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 14F
+   EVENT FINAL KAMERA
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    const button =
+      document.getElementById(
+        "startCameraButton"
+      );
+
+
+    if (!button) return;
+
+
+    /*
+      Hindari event ganda
+      dari kode sebelumnya.
+    */
+
+    button.onclick =
+      async () => {
+
+        await startCameraFinal();
+
+      };
+
+  }
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 15A
+   FINAL VIDEO DETECTION
+   ========================================================= */
+
+function attachAIToVideo(
+  cameraNumber
+) {
+
+  const camera =
+    CCTV_CONFIG.cameras.find(
+      item =>
+        item.number ===
+        cameraNumber
+    );
+
+
+  if (!camera) return;
+
+
+  const video =
+    document.getElementById(
+      `${camera.id}-video`
+    );
+
+
+  if (!video) return;
+
+
+  const start =
+    () => {
+
+      if (
+        video.videoWidth === 0 ||
+        video.videoHeight === 0
+      ) {
+
+        return;
+
+      }
+
+
+      startMotionDetection(
+        cameraNumber,
+        video
+      );
+
+    };
+
+
+  if (
+    video.readyState >= 2
+  ) {
+
+    start();
+
+  }
+
+
+  video.addEventListener(
+    "loadeddata",
+    start,
+    {
+      once: true
+    }
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 15B
+   MONITOR FINAL
+   ========================================================= */
+
+function finalSystemRefresh() {
+
+  updateCameraCounter();
+
+  updateAIStatistics();
+
+  showSelectedClassCameras();
+
+}
+
+
+/* =========================================================
+   REFRESH SETIAP 3 DETIK
+   ========================================================= */
+
+setInterval(
+  finalSystemRefresh,
+  3000
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 15C
+   DASHBOARD DATA
+   ========================================================= */
+
+function getDashboardData() {
+
+  return {
+
+    className:
+      CCTV_CONFIG.selectedClass,
+
+    activeCameras:
+      getActiveCameraCount(),
+
+    maximumCameras:
+      CCTV_CONFIG.maxCamera,
+
+    motionDetected:
+      AI_SYSTEM.motionCount,
+
+    totalEvents:
+      AI_SYSTEM.eventCount,
+
+    cameras:
+      CCTV_CONFIG.cameras.map(
+        camera => ({
+
+          number:
+            camera.number,
+
+          online:
+            camera.online,
+
+          className:
+            camera.className
+
+        })
+      )
+
+  };
+
+}
+
+
+function printDashboardData() {
+
+  console.log(
+    "AI CCTV DASHBOARD DATA"
+  );
+
+  console.table(
+    getDashboardData()
+  );
+
+}
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 15D
+   ERROR HANDLER
+   ========================================================= */
+
+window.addEventListener(
+  "error",
+  event => {
+
+    console.error(
+      "CCTV SYSTEM ERROR:",
+      event.error ||
+      event.message
+    );
+
+  }
+);
+
+
+window.addEventListener(
+  "unhandledrejection",
+  event => {
+
+    console.error(
+      "CCTV PROMISE ERROR:",
+      event.reason
+    );
+
+  }
+);
+
+</script>
+<script>
+
+/* =========================================================
+   BAGIAN 15E
+   FINAL INITIALIZATION
+   ========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    console.log(
+      "================================"
+    );
+
+    console.log(
+      "AI CCTV SEKOLAH"
+    );
+
+    console.log(
+      "SYSTEM READY"
+    );
+
+    console.log(
+      "================================"
+    );
+
+
+    /*
+      Pastikan statistik awal
+      langsung tampil.
+    */
+
+    updateCameraCounter();
+
+    updateAIStatistics();
+
+
+    /*
+      Tampilkan status kamera.
+    */
+
+    showCameraSlots();
+
+
+    console.log(
+      getDashboardData()
+    );
+
+  }
+);
+
+</script>
+</body>
+
+</html>
